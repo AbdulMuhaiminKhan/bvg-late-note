@@ -10,3 +10,4 @@ infra
 k8s
 function_app
 scripts
+backups
