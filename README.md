@@ -117,15 +117,28 @@ on the VM:  sensor ──HTTPS──> BVG API
 
 ## Run it locally
 
+One command (needs only Docker):
+
+```bash
+./start.sh                      # web on http://localhost:8000, collector every 2 minutes
+./start.sh stop                 # stop it; the data stays in the pgdata volume
+```
+
+`start.sh` writes a `.env` with random passwords on the first run (git-ignored) and
+then runs `docker compose up --build -d`. The same by hand:
+
 ```bash
 cp .env.example .env            # set POSTGRES_PASSWORD; .env is never committed
 docker compose up --build       # web on http://localhost:8000, collector every 2 minutes
 ```
 
-With the MQTT pipeline (Mosquitto, sensor, subscriber; set `MQTT_PASSWORD` in `.env`):
+Back up and restore the local database: `scripts/backup-db.sh` and
+`scripts/restore-db.sh backups/<file>.dump`.
+
+With the MQTT pipeline (Mosquitto, sensor, subscriber):
 
 ```bash
-docker compose --profile mqtt up --build
+./start.sh mqtt                 # or: docker compose --profile mqtt up --build
 ```
 
 Without Docker:
