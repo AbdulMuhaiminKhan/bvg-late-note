@@ -25,6 +25,3 @@ infra/.names.env
 
 # database dumps (scripts/backup-db.sh)
 backups/
-
-# local design-tool state
-.impeccable/
