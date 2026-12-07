@@ -22,3 +22,9 @@ function_app/.python_packages/
 
 # infra: generated names
 infra/.names.env
+
+# database dumps (scripts/backup-db.sh)
+backups/
+
+# local design-tool state
+.impeccable/
