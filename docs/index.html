@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BVG Late Note: which train made you late?</title>
+<meta name="description" content="Pick a Berlin stop, tap your train and get a note that shows how late it was.">
+<meta property="og:title" content="BVG Late Note">
+<meta property="og:description" content="Pick a Berlin stop, tap your train and get a note that shows how late it was.">
+<meta property="og:image" content="https://abdulmuhaiminkhan.github.io/bvg-late-note/site/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd200">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><a class="name" href="./">Late Note</a><a href="https://github.com/AbdulMuhaiminKhan/bvg-late-note">Code on GitHub</a></div>
+    <h1>Which train made you late?</h1>
+    <p class="lead">Pick your stop, tap your train, and send the note to whoever is waiting.</p>
+    <label for="stop">Your stop</label>
+    <select id="stop"></select>
+  </div>
+</header>
+<main class="wrap cols">
+  <section aria-labelledby="board-h">
+    <h2 id="board-h">Departures</h2>
+    <p class="fresh" id="fresh" role="status">Asking BVG for the latest times</p>
+    <ol class="board" id="board"></ol>
+  </section>
+  <section class="side" id="side" aria-live="polite"></section>
+</main>
+<section class="wrap about" aria-labelledby="about-h">
+  <h2 id="about-h">Why anyone would believe the note</h2>
+  <div>
+    <p>A note from this page is only a message. The full app goes further: it saves the delays at these seven stops around the clock and keeps them for 30 days. You can look up a train from last week and share a link that opens the saved record.</p>
+    <p>That app runs on Azure, inside the free limits. People never cause extra requests to BVG, because the app reads only from its own database.</p>
+    <p><a href="https://ca-latenote.salmonstone-48436ce7.swedencentral.azurecontainerapps.io">Open the full app</a>. It can take a moment to wake up.</p>
+  </div>
+</section>
+<footer class="wrap"><p>Made by <a href="https://abdulmuhaiminkhan.github.io/portfolio/">Abdul Muhaimin Khan</a> in Berlin. Times come from the <a href="https://v6.bvg.transport.rest">public BVG timetable feed</a>. This is not an official BVG page.</p></footer>
+<script type="module" src="site/page.js"></script>
+</body>
+</html>

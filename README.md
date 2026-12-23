@@ -14,6 +14,8 @@ and get a note with a link anyone can check.
 
 **Live:** <https://ca-latenote.salmonstone-48436ce7.swedencentral.azurecontainerapps.io>
 
+**Quick version, no server:** <https://abdulmuhaiminkhan.github.io/bvg-late-note/> shows live departures at the same seven stops and writes the message for you. It keeps no records, so past trains and checkable links need the app above.
+
 ![Demo: find a late train, make a note, copy the message](docs/demo.gif)
 
 <table>
