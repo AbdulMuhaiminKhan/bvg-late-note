@@ -1,4 +1,5 @@
 from dataclasses import replace
+from datetime import datetime, timezone
 
 import httpx
 
@@ -15,8 +16,10 @@ def test_collect_once_survives_a_failing_stop(settings, engine, payload):
             return httpx.Response(503)
         return httpx.Response(200, json=payload)
 
+    # The recorded answer is from 20 Nov 2026. Without a fixed clock the 30-day clean-up deletes it again.
+    now = datetime(2026, 11, 20, 3, 0, tzinfo=timezone.utc)
     with BvgClient("https://bvg.test", transport=httpx.MockTransport(handler)) as client:
-        result = collect_once(settings, engine, client)
+        result = collect_once(settings, engine, client, now=now)
 
     assert result.stops_ok == 1
     assert result.stops_failed == 1
