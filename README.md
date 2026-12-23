@@ -1,7 +1,6 @@
 # BVG Late Note
 
 [![CI](https://github.com/AbdulMuhaiminKhan/bvg-late-note/actions/workflows/ci.yml/badge.svg)](https://github.com/AbdulMuhaiminKhan/bvg-late-note/actions/workflows/ci.yml)
-[![Live on Azure](https://img.shields.io/badge/live-Azure%20Container%20Apps-0078d4)](https://ca-latenote.salmonstone-48436ce7.swedencentral.azurecontainerapps.io)
 [![Running cost](https://img.shields.io/badge/running%20cost-%E2%82%AC0%2Fmonth-2e7d32)](docs/cost.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
@@ -12,9 +11,9 @@ records every departure and its delay at a set of Berlin stops, every 2 minutes,
 from the public BVG timetable data. When you were late, you look up your train
 and get a note with a link anyone can check.
 
-**Live:** <https://ca-latenote.salmonstone-48436ce7.swedencentral.azurecontainerapps.io>
+**Try it:** <https://abdulmuhaiminkhan.github.io/bvg-late-note/> shows live departures at the same seven stops and writes the message for you. It keeps no records, so past trains and checkable links need the full app.
 
-**Quick version, no server:** <https://abdulmuhaiminkhan.github.io/bvg-late-note/> shows live departures at the same seven stops and writes the message for you. It keeps no records, so past trains and checkable links need the app above.
+**Full app:** it ran at `ca-latenote.salmonstone-48436ce7.swedencentral.azurecontainerapps.io` and is switched off at the moment. `infra/resume.sh` brings it back, and `./start.sh` runs it on your own computer.
 
 ![Demo: find a late train, make a note, copy the message](docs/demo.gif)
 

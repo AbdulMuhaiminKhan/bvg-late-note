@@ -37,7 +37,7 @@ async function departures(stop) {
   const answer = await fetch(`https://v6.bvg.transport.rest/stops/${stop}/departures?${query}`, { signal: AbortSignal.timeout(12000) });
   if (!answer.ok) throw new Error(answer.status);
   return (await answer.json()).departures.filter((d) => d.plannedWhen).map((d) => ({
-    line: d.line?.name ?? '?', kind: d.line?.product ?? 'other', to: d.direction ?? '', planned: new Date(d.plannedWhen),
+    line: d.line?.name ?? '?', kind: d.line?.product ?? 'other', to: (d.direction ?? '').replace(' (Berlin)', ''), planned: new Date(d.plannedWhen),
     left: d.when ? new Date(d.when) : null, late: d.delay == null ? null : Math.round(d.delay / 60), cancelled: Boolean(d.cancelled),
   }));
 }
